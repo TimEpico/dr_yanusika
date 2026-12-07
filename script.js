@@ -64,19 +64,10 @@ document.querySelectorAll('[data-video]').forEach(button=>button.addEventListene
   document.querySelectorAll('[data-video]').forEach(other=>other.setAttribute('aria-pressed',String(other.dataset.video===video)));
   document.querySelector('#selected-song').textContent='Выбрано: '+title;
   songFrame.title='Плеер: '+title;
-  songFrame.classList.remove('yandex-frame');
-  document.querySelector('.music-help').textContent='Нажми ▶ в плеере. Если видео недоступно, включи фрагмент через Яндекс.';
-  loadSongFrame('https://www.youtube.com/embed/'+video+'?playsinline=1&rel=0');
+  const [,album,,track]=new URL(yandex).pathname.split('/').filter(Boolean);
+  loadSongFrame('https://music.yandex.ru/iframe/#track/'+track+'/'+album);
   document.querySelector('#song-yandex').href=yandex;
   document.querySelector('#song-youtube').href='https://www.youtube.com/watch?v='+video;
   document.querySelector('#music-player').hidden=false;
   document.querySelector('#music-player').scrollIntoView({block:'center'});
 }));
-
-document.querySelector('#yandex-preview').addEventListener('click',()=>{
-  const link=new URL(document.querySelector('#song-yandex').href);
-  const [,album,,track]=link.pathname.split('/').filter(Boolean);
-  loadSongFrame('https://music.yandex.ru/iframe/#track/'+track+'/'+album);
-  songFrame.classList.add('yandex-frame');
-  document.querySelector('.music-help').textContent='Плеер Яндекс Музыки: фрагмент до 30 секунд. Нажми ▶ для воспроизведения.';
-});
