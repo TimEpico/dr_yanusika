@@ -39,9 +39,25 @@ const path = require('node:path');
   assert.match(await page.locator('#wish-message').textContent(),/С 25-летием, Янусик/);
   assert.match(await page.locator('.letter-copy').textContent(),/У меня есть ты/);
   assert.match(await page.locator('.letter-copy').textContent(),/Твой Тимош/);
-  assert.equal(await page.locator('.tracks a').count(),6);
+  assert.equal(await page.locator('.tracks button').count(),8);
+  await page.route('https://www.youtube.com/embed/**',route=>route.fulfill({contentType:'text/html',body:'<p>YouTube embed test stub</p>'}));
+  for(const button of await page.locator('.tracks button').all()){
+   const video=await button.getAttribute('data-video');
+   await button.click();
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#song-frame').getAttribute('src'),'https://www.youtube.com/embed/'+video+'?playsinline=1&rel=0');
+   assert(await page.locator('#music-player').isVisible());
+  }
+  await page.locator('.tracks button').filter({hasText:'Чёрный пистолет'}).click();
+  assert.match(await page.locator('#selected-song').textContent(),/Чёрный пистолет/);
+  assert.equal(await page.locator('.tracks button[aria-pressed=true]').count(),1);
+  await page.locator('.ringtone-play').click();
+  assert.match(await page.locator('#selected-song').textContent(),/Тигр/);
+  await page.route('https://music.yandex.ru/iframe/**',route=>route.fulfill({contentType:'text/html',body:'<p>Yandex embed test stub</p>'}));
+  await page.locator('#yandex-preview').click();
+  assert.equal(await page.locator('#song-frame').getAttribute('src'),'https://music.yandex.ru/iframe/#track/28056553/3350279');
   assert.match(await page.locator('.ringtone').textContent(),/Когда звонит Тимош/);
-  assert.match(await page.locator('.ringtone a').getAttribute('href'),/L%27One/);
+  assert.match(await page.locator('.ringtone a').getAttribute('href'),/album\/3350279\/track\/28056553/);
   await page.locator('.wish-note summary').click();
   assert.equal(await page.locator('.wish-note').getAttribute('open'),'');
   assert.match(await page.locator('.wish-note p').textContent(),/И я тебя люблю/);
