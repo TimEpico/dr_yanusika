@@ -38,7 +38,7 @@ const path = require('node:path');
   await page.locator('#wish').click();
   assert.match(await page.locator('#wish-message').textContent(),/С 25-летием, Янусик/);
   assert.match(await page.locator('.letter-copy').textContent(),/У меня есть ты/);
-  assert.match(await page.locator('.letter-copy').textContent(),/Твой Тимош/);
+  assert.match(await page.locator('.letter-copy').textContent(),/Твоя птичка🐦❤️/);
   assert.equal(await page.locator('.tracks button').count(),8);
   await page.route('https://music.yandex.ru/iframe/**',route=>route.fulfill({contentType:'text/html',body:'<p>Yandex embed test stub</p>'}));
   for(const button of await page.locator('.tracks button').all()){
@@ -54,7 +54,7 @@ const path = require('node:path');
   await page.locator('.ringtone-play').click();
   assert.match(await page.locator('#selected-song').textContent(),/Тигр/);
   assert.equal(await page.locator('#song-frame').getAttribute('src'),'https://music.yandex.ru/iframe/#track/28056553/3350279');
-  assert.match(await page.locator('.ringtone').textContent(),/Когда звонит Тимош/);
+  assert.match(await page.locator('.ringtone').textContent(),/Когда звонит моя птичка🐦❤️/);
   assert.match(await page.locator('.ringtone a').getAttribute('href'),/album\/3350279\/track\/28056553/);
   await page.locator('.wish-note summary').click();
   assert.equal(await page.locator('.wish-note').getAttribute('open'),'');
