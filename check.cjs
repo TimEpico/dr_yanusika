@@ -37,6 +37,14 @@ const path = require('node:path');
   assert.equal(await page.locator('.photo-button').count(),20);
   await page.locator('#wish').click();
   assert.match(await page.locator('#wish-message').textContent(),/С 25-летием, Янусик/);
+  assert.match(await page.locator('.letter-copy').textContent(),/У меня есть ты/);
+  assert.match(await page.locator('.letter-copy').textContent(),/Твой Тимош/);
+  assert.equal(await page.locator('.tracks a').count(),6);
+  assert.match(await page.locator('.ringtone').textContent(),/Когда звонит Тимош/);
+  assert.match(await page.locator('.ringtone a').getAttribute('href'),/L%27One/);
+  await page.locator('.wish-note summary').click();
+  assert.equal(await page.locator('.wish-note').getAttribute('open'),'');
+  assert.match(await page.locator('.wish-note p').textContent(),/И я тебя люблю/);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(base);
   if(width===390 || width===1440){
